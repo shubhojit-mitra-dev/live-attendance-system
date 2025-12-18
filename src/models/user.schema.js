@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const teacherSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true
@@ -12,7 +12,12 @@ const teacherSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true
+  },
+  role: {
+    type: String,
+    enum: ['student', 'teacher'],
+    required: true
   }
 });
 
-export const Teacher = mongoose.model('Teacher', teacherSchema);
+export const User = mongoose.model('User', userSchema);
