@@ -1,7 +1,6 @@
 import express from 'express';
 import { User } from '../models/user.schema.js';
-import { hashPassword } from '../utils/hashPassword.js';
-import bcrypt from 'bcrypt';
+import { hashPassword, compareHash } from '../utils/hashPassword.js';
 import { JWTSession } from '../utils/jwt.js';
 
 export const loginHandler = async (req, res) => {
@@ -23,7 +22,7 @@ export const loginHandler = async (req, res) => {
       });
     }
     
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await compareHash(password, user.password);
     if (!isMatch) {
        return res.status(401).json({
          "success": false,
@@ -86,8 +85,24 @@ export const signupHandler = async (req, res) => {
 }
 
 export const logoutHandler = (req, res) => {
-  const { email, password } = req.body;
-  res.status(200).json({ email, password });
+  const token = req.cookies['token'];
+  if (!token) {
+    return res.status(401).json({
+      "success": false,
+      "error": "UNAUTHORIZED: user not logged in"
+    });
+  }
+
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: 'strict'
+  });
+
+  return res.status(200).json({
+    "success": true,
+    "data": "User logged out successfully"
+  });
 }
 
 export const meHandler = async (req, res) => {

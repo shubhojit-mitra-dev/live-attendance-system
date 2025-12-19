@@ -5,3 +5,8 @@ export const hashPassword = async (password) => {
   const hashedPassword = await bcrypt.hash(password, salt);
   return hashedPassword;
 }
+
+export const compareHash = async (password, userPassword) => {
+  const isMatch = await bcrypt.compare(password, userPassword);
+  return isMatch;
+}
