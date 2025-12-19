@@ -1,5 +1,6 @@
 import express from 'express';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
 import authRoute from '../routes/auth.route.js';
 
 export const app = express();
@@ -13,6 +14,7 @@ app.use(morgan(function (tokens, req, res) {
     tokens.status(req, res),
   ].join(' ')
 }));
+app.use(cookieParser());
 
 // api routes
 app.use('/api/auth', authRoute);

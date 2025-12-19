@@ -89,3 +89,17 @@ export const logoutHandler = (req, res) => {
   const { email, password } = req.body;
   res.status(200).json({ email, password });
 }
+
+export const meHandler = async (req, res) => {
+  const { userId } = req.user;
+  try {
+    const user = await User.findOne({ _id: userId });
+    console.log(user);
+    return res.status(200).json({
+      "success": true,
+      "data": user
+    })
+  } catch (error) {
+    console.error(error.message);
+  }
+}
